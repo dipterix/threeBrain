@@ -2,11 +2,20 @@
 
 ## Changes since last CRAN release
 
-- `ab19e81a (HEAD -> master)` \[*`dipterix`*\]: Add radius controls for
-  electrode animation with variable mapping and parsing
-- `5456312b (origin/master, origin/HEAD)` \[*`dipterix`*\]: Enhance
-  drop_file functionality to support larger files and add detailed
-  descriptions for file types and usage in MCP server documentation
+- `46173391 (HEAD -> master, origin/master, origin/HEAD)`
+  \[*`dipterix`*\]: Enhance save_brain function to include controllers
+  and main_camera parameters
+- `15249ad0` \[*`dipterix`*\]: Add new sEEG prototype for
+  BF08R-SP05X-000 with 8 contacts and updated specifications
+- `ac6611e0` \[*`dipterix`*\]: Add new sEEG prototype for
+  BF09R-SP61X-0BB with 9 contacts and updated specifications
+- `d93d0646` \[*`dipterix`*\]: A dropped streamline file (`trk`, `tck`,
+  `tt`) no longer also shows up under `Configure ROI Surfaces`
+- `ad8a4793` \[*`dipterix`*\]: Add radius controls for electrode
+  animation with variable mapping and parsing
+- `5456312b` \[*`dipterix`*\]: Enhance drop_file functionality to
+  support larger files and add detailed descriptions for file types and
+  usage in MCP server documentation
 - `7cf3fc78` \[*`dipterix`*\]: Add VolumePass class for ray-marched
   volume rendering with depth support: removes MSAA for `datacube2`,
   which is sampled per sub-pixel on safari 27

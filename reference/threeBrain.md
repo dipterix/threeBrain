@@ -13,6 +13,7 @@ threeBrain(
   annotation_types = "label/aparc.a2009s",
   ...,
   streamline_types = "default/",
+  streamline_root = NULL,
   template_subject = unname(getOption("threeBrain.template_subject", "N27")),
   backward_compatible = getOption("threeBrain.compatible", FALSE)
 )
@@ -53,20 +54,33 @@ threeBrain(
 
 - streamline_types:
 
-  streamline (`tractography`) bundles to load from the `'fs/streamline'`
-  folder; passed straight to
+  streamline (`tractography`) bundles to load from the streamline
+  folders (see `streamline_root`); passed straight to
   [`add_streamline`](https://dipterix.org/threeBrain/reference/add_streamline.md),
   so each entry may name one bundle (`'motor/AF_left'`), a whole circuit
   (`'motor/'` or `'motor/*'`, which reaches into the circuit's
   sub-folders too), or just one of those sub-folders (`'motor/left/*'`).
   The default `'default/'` loads the `'default'` circuit, that is every
-  streamline file placed directly under `'fs/streamline'` as well as
-  under `'fs/streamline/default'` – the other circuits' folders are left
-  alone. Use `NULL` to skip. Please note that each declared bundle is
-  downloaded and parsed by the browser when the viewer starts, hence
+  streamline file placed directly in the streamline folders as well as
+  in their `'default'` sub-folders – the other circuits' folders are
+  left alone. Use `NULL` to skip. Please note that each declared bundle
+  is downloaded and parsed by the browser when the viewer starts, hence
   only one group is loaded by default; use
   [`add_streamline`](https://dipterix.org/threeBrain/reference/add_streamline.md)
   to add more.
+
+- streamline_root:
+
+  folders holding the streamline circuits, in priority order; default is
+  `NULL`. The `'streamline'` sub-folder of `path` (such as
+  `'fs/streamline'`) is always read last, and folders that do not exist
+  on disk are skipped. The files directly in every folder and in their
+  `'default'` sub-folders form the `'default'` circuit; any other
+  circuit comes whole from the first folder that has it, and a bundle
+  found in several folders comes from the first. The brain keeps the
+  folders as `brain$streamline_root`, which
+  [`add_streamline`](https://dipterix.org/threeBrain/reference/add_streamline.md)
+  reads
 
 - template_subject:
 

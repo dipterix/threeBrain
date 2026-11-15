@@ -6,6 +6,17 @@ loads and parses the file itself. Bundles are organized into circuit
 groups so that several bundles contributing to the same brain circuit
 can be toggled together.
 
+Bundles are read from the brain's streamline folders,
+`brain$streamline_root`, in priority order: the folders given to
+`threeBrain(streamline_root = ...)` or set with
+`brain$streamline_root <- paths`, then the `'streamline'` sub-folder of
+the brain's directory (`'fs/streamline'`), which always comes last;
+folders missing on disk are skipped. The files directly in every folder
+and in their `'default'` sub-folders form the `'default'` circuit; any
+other circuit comes whole from the first folder that has it, and a
+bundle found in several folders, like an entry of several
+`'colormap.csv'` tables, comes from the first.
+
 ## Usage
 
 ``` r
@@ -24,7 +35,7 @@ add_streamline(brain, name, color = NA)
 - name:
 
   one or more streamline keys, of the form `'circuit/bundle'`. The
-  circuit is the top-level sub-folder under `'fs/streamline'` and the
+  circuit is the top-level sub-folder of the streamline folder and the
   bundle is the file name without extension, prefixed by any further
   sub-folders it sits in; both are matched case-insensitively, and the
   spelling on disk is the one kept. A key may also glob the bundle with
@@ -33,9 +44,9 @@ add_streamline(brain, name, color = NA)
 - color:
 
   line color, recycled over the bundles that `name` expands to; when
-  `NA` (default) each bundle is colored from
-  `'fs/streamline/colormap.csv'`, falling back to a color derived from
-  the bundle name. See ‘Colors’
+  `NA` (default) each bundle is colored from the `'colormap.csv'` tables
+  of the streamline folders, falling back to a color derived from the
+  bundle name. See ‘Colors’
 
 ## Value
 
@@ -87,8 +98,8 @@ one folder in the viewer's control panel.
 
 - `'motor/left/AF'`:
 
-  one bundle stored as `'fs/streamline/motor/left/AF.tck'`, known as
-  `'left/AF'` within circuit `'motor'`
+  one bundle stored as `'motor/left/AF.tck'` in the streamline folder,
+  known as `'left/AF'` within circuit `'motor'`
 
 - `'motor/left/*'`:
 
@@ -106,9 +117,9 @@ one folder in the viewer's control panel.
 
 - `'default/'`:
 
-  the `'default'` circuit, which covers `'fs/streamline/default'` plus
-  the files sitting directly in `'fs/streamline'` – but not the other
-  circuits' folders
+  the `'default'` circuit, which covers the `'default'` sub-folders plus
+  the files sitting directly in the streamline folders – but not the
+  other circuits' folders
 
 `'*'` matches `'/'` as well, which is why `'motor/*'` reaches into
 sub-folders. It is only allowed in the last component, though: a wild
@@ -122,14 +133,15 @@ A bundle takes the first color available from three sources:
 
 1.  the `color` argument, when not `NA`;
 
-2.  the optional table `'fs/streamline/colormap.csv'`, which uses the
-    same format as the drag-and-drop color table, with a `'Filename'`
-    and a `'Color'` column. A `'Filename'` entry may be
-    `'circuit/bundle'`, `'bundle'`, the bundle's bare file name (for a
-    bundle stored in a sub-folder), or `'circuit/'` (the trailing slash
-    marks a circuit-wide entry, which is how a whole circuit is painted
-    one color); more specific entries win, and all comparisons ignore
-    case and surrounding white spaces;
+2.  the optional tables `'colormap.csv'` in the streamline folders (the
+    first folder wins an entry found in several), which use the same
+    format as the drag-and-drop color table, with a `'Filename'` and a
+    `'Color'` column. A `'Filename'` entry may be `'circuit/bundle'`,
+    `'bundle'`, the bundle's bare file name (for a bundle stored in a
+    sub-folder), or `'circuit/'` (the trailing slash marks a
+    circuit-wide entry, which is how a whole circuit is painted one
+    color); more specific entries win, and all comparisons ignore case
+    and surrounding white spaces;
 
 3.  otherwise a color derived from the bundle name itself, stable across
     sessions.
