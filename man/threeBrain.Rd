@@ -12,6 +12,7 @@ threeBrain(
   annotation_types = "label/aparc.a2009s",
   ...,
   streamline_types = "default/",
+  streamline_root = NULL,
   template_subject = unname(getOption("threeBrain.template_subject", "N27")),
   backward_compatible = getOption("threeBrain.compatible", FALSE)
 )
@@ -38,17 +39,27 @@ as surface atlas, or continuous such as surface curvature.}
 \item{...}{reserved for future use}
 
 \item{streamline_types}{streamline (\verb{tractography}) bundles to load from
-the \code{'fs/streamline'} folder; passed straight to
+the streamline folders (see \code{streamline_root}); passed straight to
 \code{\link{add_streamline}}, so each entry may name one bundle
 (\code{'motor/AF_left'}), a whole circuit (\code{'motor/'} or
 \code{'motor/*'}, which reaches into the circuit's sub-folders too), or just
 one of those sub-folders (\code{'motor/left/*'}). The default
 \code{'default/'} loads the \code{'default'} circuit, that is every streamline
-file placed directly under \code{'fs/streamline'} as well as under
-\code{'fs/streamline/default'} -- the other circuits' folders are left alone.
+file placed directly in the streamline folders as well as in their
+\code{'default'} sub-folders -- the other circuits' folders are left alone.
 Use \code{NULL} to skip. Please note that each declared bundle is downloaded
 and parsed by the browser when the viewer starts, hence only one group is
 loaded by default; use \code{\link{add_streamline}} to add more.}
+
+\item{streamline_root}{folders holding the streamline circuits, in priority
+order; default is \code{NULL}. The \code{'streamline'} sub-folder of
+\code{path} (such as \code{'fs/streamline'}) is always read last, and
+folders that do not exist on disk are skipped. The files directly in every
+folder and in their \code{'default'} sub-folders form the \code{'default'}
+circuit; any other circuit comes whole from the first folder that has it,
+and a bundle found in several folders comes from the first. The brain keeps
+the folders as \code{brain$streamline_root}, which
+\code{\link{add_streamline}} reads}
 
 \item{template_subject}{template subject to refer to; used for group
 template mapping}

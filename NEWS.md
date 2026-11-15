@@ -232,6 +232,15 @@ View Layouts:
 
 Streamline Visualization:
 
+* `threeBrain()` gains `streamline_root`, folders holding streamline circuits,
+  in priority order; the `streamline` folder of the brain's directory
+  (`fs/streamline`) is always read last, and folders missing on disk are
+  skipped. The brain keeps them as `brain$streamline_root`, which
+  `add_streamline()`, `available_streamlines` and the `colormap.csv` lookup
+  read. The files directly in every folder (and in their `default`
+  sub-folders) form the `default` circuit; any other circuit comes whole from
+  the first folder that has it, and a bundle or a `colormap.csv` entry found in
+  several folders comes from the first
 * Streamlines are simplified before they are drawn, with the new
   `Line Simplify Factor` controller: a bundle's points are dropped while the
   drawn line stays within that many millimeters of the original, and 0 draws

@@ -21,15 +21,26 @@ Brain2 <- R6::R6Class(
     .base_path = NULL,
     .available_surfaces = NULL,
 
-    # memoized `fs/streamline/colormap.csv`; invalidated when `base_path` changes
+    # folders holding the streamline circuits, if set; see `streamline_root`
+    .streamline_root = NULL,
+
+    # memoized `colormap.csv` tables of the streamline folders, merged (the
+    # first folder wins an entry) and kept with the folders they came from,
+    # since folders are skipped while they do not exist
     .streamline_colormap = NULL,
     get_streamline_colormap = function() {
-      if (is.null(private$.streamline_colormap)) {
-        private$.streamline_colormap <- streamline_read_colormap(
-          file.path(self$base_path, "streamline")
-        )
+      streamline_root <- self$streamline_root
+      memo <- private$.streamline_colormap
+      if (is.null(memo) || !identical(memo$root, streamline_root)) {
+        colormap <- streamline_read_colormap(NULL)
+        for (root in streamline_root) {
+          table <- streamline_read_colormap(root)
+          colormap <- c(colormap, table[!names(table) %in% names(colormap)])
+        }
+        memo <- list(root = streamline_root, colormap = colormap)
+        private$.streamline_colormap <- memo
       }
-      private$.streamline_colormap
+      memo$colormap
     }
   ),
   public = list(
@@ -415,33 +426,47 @@ Brain2 <- R6::R6Class(
         return(invisible(added))
       }
 
-      streamline_root <- file.path(self$base_path, "streamline")
-      if (!length(self$base_path) || !dir.exists(streamline_root)) {
+      # the folders that exist, in priority order
+      streamline_root <- self$streamline_root
+      if (!length(streamline_root)) {
         return(invisible(added))
       }
 
       # ---- Resolve every key to a (group, bundle, path) record ---------------
-      # `default` is special by group identity, not by how the key was spelled:
-      # it always covers the files sitting right under `fs/streamline` as well
-      # as those under `fs/streamline/default`.
+      # The folders are searched in priority order, and a bundle found in
+      # several comes from the first. `default` is special by group identity,
+      # not by how the key was spelled: it covers the files sitting right in
+      # every streamline folder as well as those under their `default`
+      # sub-folders. Any other circuit comes whole from the first folder that
+      # has it; the same circuit in a later folder is left out.
       matches <- list()
 
       for (key_string in name) {
         key <- streamline_parse_key(key_string)
 
         if (streamline_normalize_key(key$group) == "default") {
-          default_dir <- streamline_match_dir(streamline_root, "default")
-          search_dirs <- c(streamline_root, default_dir)
-          # a hit directly under `fs/streamline` still belongs to `default`,
+          search_dirs <- character(0L)
+          search_nested <- logical(0L)
+          for (root in streamline_root) {
+            default_dir <- streamline_match_dir(root, "default")
+            search_dirs <- c(search_dirs, root, default_dir)
+            # the sub-folders of a streamline folder are the other circuits, so
+            # that level is scanned flat -- otherwise the default `default/`
+            # key would drag in every circuit. Its `default` sub-folder is a
+            # circuit folder like any other and may nest.
+            search_nested <- c(search_nested, FALSE, rep(TRUE, length(default_dir)))
+          }
+          # a hit directly in a streamline folder still belongs to `default`,
           # so never derive the group from `dirname()` here
           group_names <- rep("default", length(search_dirs))
-          # the sub-folders of `fs/streamline` are the other circuits, so that
-          # level is scanned flat -- otherwise the default `default/` key would
-          # drag in every circuit. `fs/streamline/default` is a circuit folder
-          # like any other and may nest.
-          search_nested <- c(FALSE, rep(TRUE, length(default_dir)))
         } else {
-          search_dirs <- streamline_match_dir(streamline_root, key$group)
+          search_dirs <- NULL
+          for (root in streamline_root) {
+            search_dirs <- streamline_match_dir(root, key$group)
+            if (length(search_dirs)) {
+              break
+            }
+          }
           # adopt the on-disk spelling of the folder
           group_names <- filename(search_dirs)
           search_nested <- rep(TRUE, length(search_dirs))
@@ -468,8 +493,8 @@ Brain2 <- R6::R6Class(
           }
         } else {
           for (ii in seq_along(search_dirs)) {
-            # a sub-path under `fs/streamline` itself would resolve into another
-            # circuit's folder, so only the flat file names count there
+            # a sub-path under the streamline folder itself would resolve into
+            # another circuit's folder, so only the flat file names count there
             if (
               !search_nested[[ii]] && grepl("/", key$pattern, fixed = TRUE)
             ) {
@@ -1870,6 +1895,54 @@ Brain2 <- R6::R6Class(
       private$.base_path <- normalizePath(v)
       return(private$.base_path)
     },
+    streamline_root = function(v) {
+      # the folders holding the streamline circuits, in priority order: the
+      # folders set here, then the `streamline` folder of `base_path`, which
+      # always comes last; only the folders that exist on disk
+      if (missing(v)) {
+        roots <- private$.streamline_root
+        base_path <- self$base_path
+        if (length(base_path)) {
+          roots <- c(roots, normalizePath(
+            file.path(base_path, "streamline"),
+            winslash = "/",
+            mustWork = FALSE
+          ))
+        }
+        roots <- unique(as.character(roots))
+        if (!length(roots)) {
+          return(character(0L))
+        }
+        return(roots[dir.exists(roots)])
+      }
+      if (length(v) && !is.character(v)) {
+        if (!is.atomic(v) || !all(is.na(v))) {
+          stop(
+            "Cannot assign brain$streamline_root: the folders must be ",
+            "character paths, or NULL to read only the `streamline` folder ",
+            "of `brain$base_path`"
+          )
+        }
+        v <- character(0L)
+      }
+      v <- v[!is.na(v) & nzchar(trimws(v))]
+      if (!length(v)) {
+        private$.streamline_root <- NULL
+      } else {
+        # folders that do not exist yet are kept, and read once they exist;
+        # relative ones are fixed to the current working directory now
+        v <- path.expand(v)
+        relative <- !grepl("^(/|\\\\|[A-Za-z]:)", v)
+        v[relative] <- file.path(getwd(), v[relative])
+        private$.streamline_root <- unique(normalizePath(
+          v,
+          winslash = "/",
+          mustWork = FALSE
+        ))
+      }
+      private$.streamline_colormap <- NULL
+      invisible(self$streamline_root)
+    },
     available_surfaces = function() {
       fs_path <- private$.base_path
       if (length(fs_path) != 1 || is.na(fs_path)) {
@@ -1943,29 +2016,42 @@ Brain2 <- R6::R6Class(
       re
     },
     available_streamlines = function() {
-      fs_path <- private$.base_path
-      if (length(fs_path) != 1 || is.na(fs_path)) {
+      # the folders that exist, in priority order
+      streamline_root <- self$streamline_root
+      if (!length(streamline_root)) {
         return(character(0L))
       }
       pattern <- "\\.(tck|trk|tt|vtk|vtp|tt\\.gz)$"
-      filenames <- list.files(
-        file.path(fs_path, "streamline"),
-        pattern = pattern,
-        ignore.case = TRUE
-      )
-      re <- unique(gsub(pattern, "", filenames, ignore.case = TRUE))
+      bundles <- character(0L)
+      dirnames <- character(0L)
+      circuits <- character(0L)
+      for (root in streamline_root) {
+        filenames <- list.files(
+          root,
+          pattern = pattern,
+          ignore.case = TRUE
+        )
+        bundles <- c(bundles, gsub(pattern, "", filenames, ignore.case = TRUE))
 
-      # sub-folders at any depth are listed, so a nested folder can be loaded on
-      # its own (`alic/stn/*`) instead of the whole circuit (`alic/*`)
-      dirnames <- list.dirs(
-        file.path(fs_path, "streamline"),
-        full.names = FALSE,
-        recursive = TRUE
-      )
-      dirnames <- dirnames[grepl("^[a-zA-Z0-9]", dirnames)]
-      re <- c(sprintf("%s/*", dirnames), sprintf("default/%s", re))
+        # sub-folders at any depth are listed, so a nested folder can be loaded
+        # on its own (`alic/stn/*`) instead of the whole circuit (`alic/*`)
+        dirs <- list.dirs(
+          root,
+          full.names = FALSE,
+          recursive = TRUE
+        )
+        dirs <- dirs[grepl("^[a-zA-Z0-9]", dirs)]
+        # a circuit comes whole from the first folder that has it, while the
+        # folders share the `default` circuit
+        dir_circuits <- streamline_normalize_key(sub("/.*$", "", dirs))
+        keep <- dir_circuits == "default" | !dir_circuits %in% circuits
+        dirnames <- c(dirnames, dirs[keep])
+        circuits <- c(circuits, dir_circuits)
+      }
+      bundles <- bundles[!duplicated(streamline_normalize_key(bundles))]
+      dirnames <- dirnames[!duplicated(streamline_normalize_key(dirnames))]
 
-      re
+      c(sprintf("%s/*", dirnames), sprintf("default/%s", bundles))
     },
     available_annotations = function() {
       fs_path <- private$.base_path

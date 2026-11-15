@@ -264,8 +264,9 @@ streamline_match_files <- function(dir, pattern, recursive = TRUE) {
 }
 
 #' @noRd
-#' @description Read \code{{fs}/streamline/colormap.csv} if present. Returns a
-#' named character vector mapping normalized \code{Filename} entries to colors.
+#' @description Read \code{colormap.csv} of one streamline folder (see
+#' \code{brain$streamline_root}) if present. Returns a named character vector
+#' mapping normalized \code{Filename} entries to colors.
 streamline_read_colormap <- function(streamline_root) {
   empty <- structure(character(0L), names = character(0L))
   if (!length(streamline_root) || !dir.exists(streamline_root)) {
@@ -601,18 +602,29 @@ BrainStreamline <- R6::R6Class(
 #' the file itself.  Bundles are organized into circuit groups so that several
 #' bundles contributing to the same brain circuit can be toggled together.
 #'
+#' Bundles are read from the brain's streamline folders,
+#' \code{brain$streamline_root}, in priority order: the folders given to
+#' \code{threeBrain(streamline_root = ...)} or set with
+#' \code{brain$streamline_root <- paths}, then the \code{'streamline'}
+#' sub-folder of the brain's directory (\code{'fs/streamline'}), which always
+#' comes last; folders missing on disk are skipped.  The files directly in
+#' every folder and in their \code{'default'} sub-folders form the
+#' \code{'default'} circuit; any other circuit comes whole from the first
+#' folder that has it, and a bundle found in several folders, like an entry of
+#' several \code{'colormap.csv'} tables, comes from the first.
+#'
 #' @param brain a \code{'threeBrain'} brain object generated from
 #' \code{\link{threeBrain}} or \code{\link{merge_brain}}
 #' @param name one or more streamline keys, of the form \code{'circuit/bundle'}.
-#' The circuit is the top-level sub-folder under \code{'fs/streamline'} and the
+#' The circuit is the top-level sub-folder of the streamline folder and the
 #' bundle is the file name without extension, prefixed by any further sub-folders
 #' it sits in; both are matched case-insensitively, and the spelling on disk is
 #' the one kept.  A key may also glob the bundle with \code{'*'} to select a whole
 #' circuit at once.  See \sQuote{Key syntax} below
 #' @param color line color, recycled over the bundles that \code{name} expands
-#' to; when \code{NA} (default) each bundle is colored from
-#' \code{'fs/streamline/colormap.csv'}, falling back to a color derived from the
-#' bundle name.  See \sQuote{Colors}
+#' to; when \code{NA} (default) each bundle is colored from the
+#' \code{'colormap.csv'} tables of the streamline folders, falling back to a
+#' color derived from the bundle name.  See \sQuote{Colors}
 #'
 #' @section Key syntax:
 #' A key names exactly one circuit, and the circuit is always the \strong{first}
@@ -628,17 +640,17 @@ BrainStreamline <- R6::R6Class(
 #'     those in its sub-folders}
 #'   \item{\code{'motor/'}}{shorthand for \code{'motor/*'}}
 #'   \item{\code{'motor/left/AF'}}{one bundle stored as
-#'     \code{'fs/streamline/motor/left/AF.tck'}, known as \code{'left/AF'} within
-#'     circuit \code{'motor'}}
+#'     \code{'motor/left/AF.tck'} in the streamline folder, known as
+#'     \code{'left/AF'} within circuit \code{'motor'}}
 #'   \item{\code{'motor/left/*'}}{only the \code{'left'} sub-folder of circuit
 #'     \code{'motor'}, rather than the whole circuit}
 #'   \item{\code{'motor/CST_*'}}{bundles in \code{'motor'} whose name starts with
 #'     \code{'CST_'}}
 #'   \item{\code{'motor'}}{no circuit prefix, hence \code{'default/motor'}: the
 #'     file \code{'motor'} in the \code{'default'} circuit}
-#'   \item{\code{'default/'}}{the \code{'default'} circuit, which covers
-#'     \code{'fs/streamline/default'} plus the files sitting directly in
-#'     \code{'fs/streamline'} -- but not the other circuits' folders}
+#'   \item{\code{'default/'}}{the \code{'default'} circuit, which covers the
+#'     \code{'default'} sub-folders plus the files sitting directly in the
+#'     streamline folders -- but not the other circuits' folders}
 #' }
 #' \code{'*'} matches \code{'/'} as well, which is why \code{'motor/*'} reaches
 #' into sub-folders.  It is only allowed in the last component, though: a wild
@@ -668,8 +680,10 @@ BrainStreamline <- R6::R6Class(
 #' A bundle takes the first color available from three sources:
 #' \enumerate{
 #'   \item the \code{color} argument, when not \code{NA};
-#'   \item the optional table \code{'fs/streamline/colormap.csv'}, which uses the
-#'     same format as the drag-and-drop color table, with a \code{'Filename'} and
+#'   \item the optional tables \code{'colormap.csv'} in the streamline
+#'     folders (the first folder wins an entry found in several), which use
+#'     the same format as the drag-and-drop color table, with a
+#'     \code{'Filename'} and
 #'     a \code{'Color'} column.  A \code{'Filename'} entry may be
 #'     \code{'circuit/bundle'}, \code{'bundle'}, the bundle's bare file name (for
 #'     a bundle stored in a sub-folder), or \code{'circuit/'} (the trailing slash
