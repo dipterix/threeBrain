@@ -1,5 +1,9 @@
 ## Changes since last CRAN release
-* `9f4f4d4b (HEAD -> master, origin/master, origin/HEAD)` [_`dipterix`_]: Refactor streamline handling to support multiple folders and improve colormap integration
+* `42066425 (HEAD -> master, origin/master, origin/HEAD)` [_`dipterix`_]: Update shortcuts documentation to include new key bindings and improve organization
+* `de3220f0` [_`dipterix`_]: Bump version to 1.3.0.80 in DESCRIPTION file
+* `cc71e4f3` [_`dipterix`_]: Refactor code structure for improved readability and maintainability
+* `32f77b64` [_`dipterix`_]: Enhance control panel shortcuts and update documentation for view layouts
+* `9f4f4d4b` [_`dipterix`_]: Refactor streamline handling to support multiple folders and improve colormap integration
 * `834ebf09` [_`dipterix`_]: Enhance UI and improve interaction responsiveness
 * `46173391` [_`dipterix`_]: Enhance save_brain function to include controllers and main_camera parameters
 * `15249ad0` [_`dipterix`_]: Add new sEEG prototype for BF08R-SP05X-000 with 8 contacts and updated specifications

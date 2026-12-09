@@ -23,6 +23,14 @@ Control Panel:
   `,` do, and also move the crosshair onto that contact and center the side
   slices on it, as a right-click does. They used to cycle `Left Mesh Clipping`
   and `Right Mesh Clipping`, which remain in the control panel
+* `Bookmark Settings` (in the `Export Settings` folder) saves control panel settings
+  as a browser bookmark. It lists the settings changed since the viewer
+  loaded: tick the ones to keep (a box on each folder ticks all of its
+  settings), and the camera view if wanted, then drag the link to the
+  bookmarks bar or copy it into a new bookmark. Clicking the
+  bookmark on a `threeBrain` viewer, for any subject, applies them again.
+  Values that viewer does not offer, such as a surface type the subject does
+  not have, are skipped
 
 Rendering Engine:
 
