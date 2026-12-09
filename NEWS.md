@@ -235,12 +235,16 @@ View Layouts:
   `Show Panels`) for slice-centered layouts similar to `ITK-SNAP`:
   `3dview` (the default, unchanged), `flat-layout` (the three slices in a
   row), `axial-focused`, `coronal-focused`, `sagittal-focused` (one
-  slice featured large) and `2x2 (ITKSnap style)` (a 2x2 grid). Set it from R
+  slice featured large) and `2x2 (ITKSnap style)` (a 2x2 grid of four equal
+  quarters that follow the viewer's size). Set it from R
   with `controllers = list("View Layout" = "2x2 (ITKSnap style)")`
 * The featured layouts arrange themselves by the viewer's shape: at 5:2 or
   wider the featured slice sits next to the other two, down to 4:3 it sits below
   them, and in a viewer narrower than 4:3, which leaves no room for the 3D view,
   the 2x2 grid is used instead
+* A slice panel that is not square, such as a quarter of the 2x2 grid, shows
+  the whole 256 mm field across its shorter side in true proportions; zooming
+  in fills the rest of the panel
 * In `sliceview-*` layouts the slice panels are locked in place, the 3D view is
   framed in the foreground color, and the canvas text (legend, timestamp,
   title) scales with the 3D view so it does not crowd a small panel
