@@ -2,9 +2,17 @@
 
 ## Changes since last CRAN release
 
-- `9f4f4d4b (HEAD -> master, origin/master, origin/HEAD)`
-  \[*`dipterix`*\]: Refactor streamline handling to support multiple
-  folders and improve colormap integration
+- `42066425 (HEAD -> master, origin/master, origin/HEAD)`
+  \[*`dipterix`*\]: Update shortcuts documentation to include new key
+  bindings and improve organization
+- `de3220f0` \[*`dipterix`*\]: Bump version to 1.3.0.80 in DESCRIPTION
+  file
+- `cc71e4f3` \[*`dipterix`*\]: Refactor code structure for improved
+  readability and maintainability
+- `32f77b64` \[*`dipterix`*\]: Enhance control panel shortcuts and
+  update documentation for view layouts
+- `9f4f4d4b` \[*`dipterix`*\]: Refactor streamline handling to support
+  multiple folders and improve colormap integration
 - `834ebf09` \[*`dipterix`*\]: Enhance UI and improve interaction
   responsiveness
 - `46173391` \[*`dipterix`*\]: Enhance save_brain function to include
