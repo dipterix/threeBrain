@@ -2,9 +2,13 @@
 
 ## Changes since last CRAN release
 
-- `46173391 (HEAD -> master, origin/master, origin/HEAD)`
-  \[*`dipterix`*\]: Enhance save_brain function to include controllers
-  and main_camera parameters
+- `9f4f4d4b (HEAD -> master, origin/master, origin/HEAD)`
+  \[*`dipterix`*\]: Refactor streamline handling to support multiple
+  folders and improve colormap integration
+- `834ebf09` \[*`dipterix`*\]: Enhance UI and improve interaction
+  responsiveness
+- `46173391` \[*`dipterix`*\]: Enhance save_brain function to include
+  controllers and main_camera parameters
 - `15249ad0` \[*`dipterix`*\]: Add new sEEG prototype for
   BF08R-SP05X-000 with 8 contacts and updated specifications
 - `ac6611e0` \[*`dipterix`*\]: Add new sEEG prototype for
