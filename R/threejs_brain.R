@@ -573,7 +573,7 @@ renderBrain <- function(expr, env = parent.frame(), quoted = FALSE) {
 #'   widget was built, or a named list of control panel values that replace
 #'   those, so the saved viewer opens with them; for example
 #'   \code{proxy$get_controllers()} in a 'shiny' application (see
-#'   \code{\link{brain_proxy}}), or \code{list("View Layout" = "sliceview-flat")}
+#'   \code{\link{brain_proxy}}), or \code{list("View Layout" = "flat-layout")}
 #' @param main_camera \code{NULL} (default) to keep the camera the widget was
 #'   built with, or a list with \code{position} and \code{up} (numeric vectors
 #'   of length 3) and \code{zoom} (a positive number), so the saved viewer

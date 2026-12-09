@@ -70,7 +70,7 @@ All of these go through `run_command`:
 | see through the surface | `controllers` | `{"Left Opacity": 0.3}` (0.1 to 1) |
 | another surface | `controllers` | `{"Surface Type": "inflated"}`, from the choices in `controller_specs` |
 | hide the slice panels | `controllers` | `{"Show Panels": false}` |
-| slices instead of the 3D view | `controllers` | `{"View Layout": "sliceview-twobytwo"}`; also `3dview`, `sliceview-flat`, `sliceview-axial`, `sliceview-coronal`, `sliceview-sagittal` |
+| slices instead of the 3D view | `controllers` | `{"View Layout": "2x2 (ITKSnap style)"}`; also `3dview`, `flat-layout`, `axial-focused`, `coronal-focused`, `sagittal-focused` |
 | move the slices (crosshair) | `set_plane` | `{"x": -30, "y": 10, "z": 5}` (`tkrRAS`, mm, -128 to 128) |
 | color contacts by values | `set_electrode_data` | `{"data": {"Electrode": [1, 2, 3], "Subject": ["N27", "N27", "N27"], "Power": [0.1, 0.5, 0.9]}, "updateDisplay": true}` |
 | which variable is shown, and its range | `display_data` | `{"variable": "Power", "range": [0, 1]}` |
