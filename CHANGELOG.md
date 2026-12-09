@@ -1,5 +1,7 @@
 ## Changes since last CRAN release
-* `46173391 (HEAD -> master, origin/master, origin/HEAD)` [_`dipterix`_]: Enhance save_brain function to include controllers and main_camera parameters
+* `9f4f4d4b (HEAD -> master, origin/master, origin/HEAD)` [_`dipterix`_]: Refactor streamline handling to support multiple folders and improve colormap integration
+* `834ebf09` [_`dipterix`_]: Enhance UI and improve interaction responsiveness
+* `46173391` [_`dipterix`_]: Enhance save_brain function to include controllers and main_camera parameters
 * `15249ad0` [_`dipterix`_]: Add new sEEG prototype for BF08R-SP05X-000 with 8 contacts and updated specifications
 * `ac6611e0` [_`dipterix`_]: Add new sEEG prototype for BF09R-SP61X-0BB with 9 contacts and updated specifications
 * `d93d0646` [_`dipterix`_]: A dropped streamline file (`trk`, `tck`, `tt`) no longer also shows up under `Configure ROI Surfaces`
