@@ -2,9 +2,17 @@
 
 ## Changes since last CRAN release
 
-- `42066425 (HEAD -> master, origin/master, origin/HEAD)`
-  \[*`dipterix`*\]: Update shortcuts documentation to include new key
-  bindings and improve organization
+- `f3c6186a (HEAD -> master, origin/master, origin/HEAD)`
+  \[*`dipterix`*\]: `Bookmark Settings` (in the `Export Settings`
+  folder) saves control panel settings as a browser bookmark. It lists
+  the settings changed since the viewer loaded: tick the ones to keep (a
+  box on each folder ticks all of its settings), and the camera view if
+  wanted, then drag the link to the bookmarks bar or copy it into a new
+  bookmark. Clicking the bookmark on a `threeBrain` viewer, for any
+  subject, applies them again. Values that viewer does not offer, such
+  as a surface type the subject does not have, are skipped
+- `42066425` \[*`dipterix`*\]: Update shortcuts documentation to include
+  new key bindings and improve organization
 - `de3220f0` \[*`dipterix`*\]: Bump version to 1.3.0.80 in DESCRIPTION
   file
 - `cc71e4f3` \[*`dipterix`*\]: Refactor code structure for improved

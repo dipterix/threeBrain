@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">threeBrain</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.0.81</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.0.83</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -126,9 +126,10 @@
 <code>Copy Controller State</code> and <code>Paste to Set State</code> still save and restore panel values under the new panel engine</li>
 <li>Buttons in the control panel span the full row instead of being capped to the width of a value field</li>
 </ul><p>View Layouts:</p>
-<ul><li>Added a <code>View Layout</code> controller (under <code>Volume Settings</code>, after <code>Show Panels</code>) for slice-centered layouts similar to <code>ITK-SNAP</code>: <code>3dview</code> (the default, unchanged), <code>flat-layout</code> (the three slices in a row), <code>axial-focused</code>, <code>coronal-focused</code>, <code>sagittal-focused</code> (one slice featured large) and <code>2x2 (ITKSnap style)</code> (a 2x2 grid). Set it from R with <code>controllers = list("View Layout" = "2x2 (ITKSnap style)")</code>
+<ul><li>Added a <code>View Layout</code> controller (under <code>Volume Settings</code>, after <code>Show Panels</code>) for slice-centered layouts similar to <code>ITK-SNAP</code>: <code>3dview</code> (the default, unchanged), <code>flat-layout</code> (the three slices in a row), <code>axial-focused</code>, <code>coronal-focused</code>, <code>sagittal-focused</code> (one slice featured large) and <code>2x2 (ITKSnap style)</code> (a 2x2 grid of four equal quarters that follow the viewer’s size). Set it from R with <code>controllers = list("View Layout" = "2x2 (ITKSnap style)")</code>
 </li>
 <li>The featured layouts arrange themselves by the viewer’s shape: at 5:2 or wider the featured slice sits next to the other two, down to 4:3 it sits below them, and in a viewer narrower than 4:3, which leaves no room for the 3D view, the 2x2 grid is used instead</li>
+<li>A slice panel that is not square, such as a quarter of the 2x2 grid, shows the whole 256 mm field across its shorter side in true proportions; zooming in fills the rest of the panel</li>
 <li>In <code>sliceview-*</code> layouts the slice panels are locked in place, the 3D view is framed in the foreground color, and the canvas text (legend, timestamp, title) scales with the 3D view so it does not crowd a small panel</li>
 <li>Keyboard: <code>l</code> cycles the view layouts; <code>Voxel Display</code> moved to <code>Shift+L</code>
 </li>
