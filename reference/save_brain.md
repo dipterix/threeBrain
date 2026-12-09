@@ -41,7 +41,7 @@ save_brain(
   viewer opens with them; for example `proxy$get_controllers()` in a
   'shiny' application (see
   [`brain_proxy`](https://dipterix.org/threeBrain/reference/brain_proxy.md)),
-  or `list("View Layout" = "sliceview-flat")`
+  or `list("View Layout" = "flat-layout")`
 
 - main_camera:
 

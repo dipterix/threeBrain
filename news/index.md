@@ -16,6 +16,16 @@ Control Panel:
   range
 - The last dropped streamline file is no longer kept in memory after its
   streamlines are cleared (a debugging leftover held on to it)
+- A `cheatsheet` link under the logo lists the keyboard shortcuts,
+  grouped by control panel folder. The list follows the shortcuts that
+  are bound, so the localization keys show only in localization mode.
+  Clicking a name opens its folder in the control panel and highlights
+  the control
+- `⇧>` and `⇧<` step to the next and previous electrode contact, as `.`
+  and `,` do, and also move the crosshair onto that contact and center
+  the side slices on it, as a right-click does. They used to cycle
+  `Left Mesh Clipping` and `Right Mesh Clipping`, which remain in the
+  control panel
 
 Rendering Engine:
 
@@ -55,8 +65,8 @@ Standalone Viewers (`save_brain`):
   `shiny`, pass `proxy$get_controllers()` and `proxy$main_camera` from
   [`brain_proxy()`](https://dipterix.org/threeBrain/reference/brain_proxy.md);
   in a script, give the values, for example
-  `controllers = list("View Layout" = "sliceview-flat")`. Without them
-  the viewer is saved as before
+  `controllers = list("View Layout" = "flat-layout")`. Without them the
+  viewer is saved as before
 
 Remote Control:
 
@@ -254,11 +264,11 @@ View Layouts:
 
 - Added a `View Layout` controller (under `Volume Settings`, after
   `Show Panels`) for slice-centered layouts similar to `ITK-SNAP`:
-  `3dview` (the default, unchanged), `sliceview-flat` (the three slices
-  in a row), `sliceview-axial`, `sliceview-coronal`,
-  `sliceview-sagittal` (one slice featured large) and
-  `sliceview-twobytwo` (a 2x2 grid). Set it from R with
-  `controllers = list("View Layout" = "sliceview-twobytwo")`
+  `3dview` (the default, unchanged), `flat-layout` (the three slices in
+  a row), `axial-focused`, `coronal-focused`, `sagittal-focused` (one
+  slice featured large) and `2x2 (ITKSnap style)` (a 2x2 grid). Set it
+  from R with
+  `controllers = list("View Layout" = "2x2 (ITKSnap style)")`
 - The featured layouts arrange themselves by the viewer’s shape: at 5:2
   or wider the featured slice sits next to the other two, down to 4:3 it
   sits below them, and in a viewer narrower than 4:3, which leaves no

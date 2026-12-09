@@ -6,8 +6,8 @@
 | “BracketLeft” | `[` - cycle through left hemisphere material | KEY_CYCLE_LEFT |
 | “BracketRight” | `]` - cycle through right hemisphere material | KEY_CYCLE_RIGHT |
 | “KeyK” | `k` - cycling surface color type | KEY_CYCLE_SURFACE_COLOR |
-| “Period” | `.` - choosing next electrodes | KEY_CYCLE_ELECTRODES_NEXT |
-| “Comma” | `,` - choosing previous electrodes | KEY_CYCLE_ELECTRODES_PREV |
+| “Period” | `./⇧>` - next contact; `⇧>` also centers the crosshair on it | KEY_CYCLE_ELECTRODES_NEXT |
+| “Comma” | `,/⇧<` - previous contact; `⇧<` also centers the crosshair on it | KEY_CYCLE_ELECTRODES_PREV |
 | “KeyV” | `v` - toggle electrode visibility | KEY_CYCLE_ELEC_VISIBILITY |
 | “KeyP” | `p` - cycle through surfaces types | KEY_CYCLE_SURFACE |
 | “KeyM” | `⇧M` - change surface material types (lighting model) | KEY_CYCLE_MATERIAL |
