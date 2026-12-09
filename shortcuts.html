@@ -39,26 +39,123 @@
 
 <div id="id_3d-brain-viewer-shortcuts" class="section level1">
 
-<table class="table"><colgroup><col width="13%"><col width="58%"><col width="28%"></colgroup><thead><tr><th align="left">Name</th>
+<p><code>⇧</code> is Shift: <code>z/⇧Z</code> means <code>z</code> zooms out and <code>⇧Z</code> zooms in. The groups follow the control panel folders.</p>
+<div class="section level2">
+<h2 id="default">Default<a class="anchor" aria-label="anchor" href="#default"></a></h2>
+<table class="table"><colgroup><col width="8%"><col width="71%"><col width="19%"></colgroup><thead><tr><th align="left">Name</th>
 <th align="left">Description</th>
 <th align="left">Internal Flag</th>
 </tr></thead><tbody><tr><td align="left">“KeyZ”</td>
 <td align="left">
-<code>z/⇧Z</code> - zoom out/in</td>
+<code>z/⇧Z</code> - zoom out / in</td>
 <td align="left">KEY_ZOOM</td>
+</tr><tr><td align="left">“KeyR”</td>
+<td align="left">
+<code>r/⇧R</code> - hold <code>r</code> and click to place ruler points; press <code>r</code> twice quickly to undo the last point; <code>⇧R</code> resets the ruler</td>
+<td align="left">KEY_USE_RULER</td>
+</tr><tr><td align="left">“KeyF”</td>
+<td align="left">
+<code>f</code> - hold and click to focus an object of the type chosen in “Focus Object Type”</td>
+<td align="left">KEY_RAYCASTER_ALL</td>
+</tr><tr><td align="left">“KeyF”</td>
+<td align="left">
+<code>⇧F</code> - cycle the focus object type</td>
+<td align="left">KEY_CYCLE_FOCUS_TYPE</td>
+</tr></tbody></table></div>
+<div class="section level2">
+<h2 id="volume-settings">Volume Settings<a class="anchor" aria-label="anchor" href="#volume-settings"></a></h2>
+<table class="table"><colgroup><col width="8%"><col width="71%"><col width="19%"></colgroup><thead><tr><th align="left">Name</th>
+<th align="left">Description</th>
+<th align="left">Internal Flag</th>
+</tr></thead><tbody><tr><td align="left">“KeyL”</td>
+<td align="left">
+<code>l</code> - switch between the 3D view and the 2x2 slice layout</td>
+<td align="left">KEY_CYCLE_VIEW_LAYOUT</td>
+</tr><tr><td align="left">“KeyP”</td>
+<td align="left">
+<code>p</code> - show / hide the slice panels</td>
+<td align="left">KEY_SIDE_PANEL</td>
+</tr><tr><td align="left">“KeyM”</td>
+<td align="left">
+<code>m</code> - cycle the slice mode</td>
+<td align="left">KEY_CYCLE_SLICE_MODE</td>
+</tr><tr><td align="left">“KeyC”</td>
+<td align="left">
+<code>⇧C</code> - show / hide the coronal slice in the 3D view</td>
+<td align="left">KEY_OVERLAY_CORONAL</td>
+</tr><tr><td align="left">“KeyA”</td>
+<td align="left">
+<code>⇧A</code> - show / hide the axial slice in the 3D view</td>
+<td align="left">KEY_OVERLAY_AXIAL</td>
+</tr><tr><td align="left">“KeyS”</td>
+<td align="left">
+<code>⇧S</code> - show / hide the sagittal slice in the 3D view</td>
+<td align="left">KEY_OVERLAY_SAGITTAL</td>
+</tr><tr><td align="left">“KeyE”</td>
+<td align="left">
+<code>e/⇧E</code> - move the coronal slice anterior / posterior</td>
+<td align="left">KEY_MOVE_CORONAL</td>
+</tr><tr><td align="left">“KeyQ”</td>
+<td align="left">
+<code>q/⇧Q</code> - move the axial slice superior / inferior</td>
+<td align="left">KEY_MOVE_AXIAL</td>
+</tr><tr><td align="left">“KeyW”</td>
+<td align="left">
+<code>w/⇧W</code> - move the sagittal slice right / left</td>
+<td align="left">KEY_MOVE_SAGITTAL</td>
+</tr><tr><td align="left">“KeyA”</td>
+<td align="left">
+<code>a</code> - cycle the voxel (volume) data, such as atlases</td>
+<td align="left">KEY_CYCLE_VOXEL_TYPE</td>
+</tr><tr><td align="left">“KeyL”</td>
+<td align="left">
+<code>⇧L</code> - cycle the voxel display mode</td>
+<td align="left">KEY_CYCLE_ATLAS_MODE</td>
+</tr></tbody></table></div>
+<div class="section level2">
+<h2 id="surface-settings">Surface Settings<a class="anchor" aria-label="anchor" href="#surface-settings"></a></h2>
+<table class="table"><colgroup><col width="8%"><col width="71%"><col width="19%"></colgroup><thead><tr><th align="left">Name</th>
+<th align="left">Description</th>
+<th align="left">Internal Flag</th>
+</tr></thead><tbody><tr><td align="left">“KeyM”</td>
+<td align="left">
+<code>⇧M</code> - cycle the surface material (lighting model)</td>
+<td align="left">KEY_CYCLE_MATERIAL</td>
+</tr><tr><td align="left">“KeyP”</td>
+<td align="left">
+<code>⇧P</code> - cycle the surface type</td>
+<td align="left">KEY_CYCLE_SURFACE</td>
+</tr><tr><td align="left">“KeyC”</td>
+<td align="left">
+<code>c</code> - cycle the clipping plane</td>
+<td align="left">KEY_CYCLE_CLIPPING_PLANE</td>
 </tr><tr><td align="left">“BracketLeft”</td>
 <td align="left">
-<code>[</code> - cycle through left hemisphere material</td>
+<code>[</code> - cycle the left hemisphere display (normal, mesh clipping, wireframe, hidden)</td>
 <td align="left">KEY_CYCLE_LEFT</td>
 </tr><tr><td align="left">“BracketRight”</td>
 <td align="left">
-<code>]</code> - cycle through right hemisphere material</td>
+<code>]</code> - cycle the right hemisphere display</td>
 <td align="left">KEY_CYCLE_RIGHT</td>
+</tr><tr><td align="left">“BracketLeft”</td>
+<td align="left">
+<code>⇧[</code> - lower the left hemisphere opacity by 0.3; after 0.1 it goes back to 1</td>
+<td align="left">KEY_CYCLE_LEFT_OPACITY</td>
+</tr><tr><td align="left">“BracketRight”</td>
+<td align="left">
+<code>⇧]</code> - lower the right hemisphere opacity by 0.3; after 0.1 it goes back to 1</td>
+<td align="left">KEY_CYCLE_RIGHT_OPACITY</td>
 </tr><tr><td align="left">“KeyK”</td>
 <td align="left">
-<code>k</code> - cycling surface color type</td>
+<code>k</code> - cycle the surface color data</td>
 <td align="left">KEY_CYCLE_SURFACE_COLOR</td>
-</tr><tr><td align="left">“Period”</td>
+</tr></tbody></table></div>
+<div class="section level2">
+<h2 id="electrode-settings">Electrode Settings<a class="anchor" aria-label="anchor" href="#electrode-settings"></a></h2>
+<table class="table"><colgroup><col width="8%"><col width="71%"><col width="19%"></colgroup><thead><tr><th align="left">Name</th>
+<th align="left">Description</th>
+<th align="left">Internal Flag</th>
+</tr></thead><tbody><tr><td align="left">“Period”</td>
 <td align="left">
 <code>./⇧&gt;</code> - next contact; <code>⇧&gt;</code> also centers the crosshair on it</td>
 <td align="left">KEY_CYCLE_ELECTRODES_NEXT</td>
@@ -68,71 +165,79 @@
 <td align="left">KEY_CYCLE_ELECTRODES_PREV</td>
 </tr><tr><td align="left">“KeyV”</td>
 <td align="left">
-<code>v</code> - toggle electrode visibility</td>
+<code>v</code> - cycle the electrode visibility</td>
 <td align="left">KEY_CYCLE_ELEC_VISIBILITY</td>
-</tr><tr><td align="left">“KeyP”</td>
+</tr><tr><td align="left">“KeyV”</td>
 <td align="left">
-<code>p</code> - cycle through surfaces types</td>
-<td align="left">KEY_CYCLE_SURFACE</td>
-</tr><tr><td align="left">“KeyM”</td>
+<code>⇧V</code> - cycle the electrode text</td>
+<td align="left">KEY_TOGGLE_ELEC_LABEL_VISIBILITY</td>
+</tr><tr><td align="left">“KeyO”</td>
 <td align="left">
-<code>⇧M</code> - change surface material types (lighting model)</td>
-<td align="left">KEY_CYCLE_MATERIAL</td>
-</tr><tr><td align="left">“KeyL”</td>
+<code>o</code> - cycle the contact outlines</td>
+<td align="left">KEY_CYCLE_ELEC_OUTLINE</td>
+</tr><tr><td align="left">“KeyO”</td>
 <td align="left">
-<code>l</code> - cycle through voxel data such as atlases</td>
-<td align="left">KEY_CYCLE_ATLAS</td>
-</tr><tr><td align="left">“KeyC”</td>
+<code>⇧O</code> - cycle the electrode shape</td>
+<td align="left">KEY_CYCLE_ELEC_SHAPE</td>
+</tr><tr><td align="left">“Backquote”</td>
 <td align="left">
-<code>⇧C</code> - toggle coronal plane in main scene</td>
-<td align="left">KEY_OVERLAY_CORONAL</td>
-</tr><tr><td align="left">“KeyA”</td>
+<code>`/⇧`</code> - move the crosshair to the nearest contact and focus it; <code>⇧`</code> moves the crosshair back</td>
+<td align="left">KEY_SNAP_NEAREST_CLICKABLE</td>
+</tr></tbody></table></div>
+<div class="section level2">
+<h2 id="data-visualization">Data Visualization<a class="anchor" aria-label="anchor" href="#data-visualization"></a></h2>
+<table class="table"><colgroup><col width="8%"><col width="71%"><col width="19%"></colgroup><thead><tr><th align="left">Name</th>
+<th align="left">Description</th>
+<th align="left">Internal Flag</th>
+</tr></thead><tbody><tr><td align="left">“KeyT”</td>
 <td align="left">
-<code>⇧A</code> - toggle axial plane in main scene</td>
-<td align="left">KEY_OVERLAY_AXIAL</td>
+<code>t</code> - use the displayed data as the threshold data, keeping the threshold range</td>
+<td align="left">KEY_SYNC_THRESHOLD</td>
 </tr><tr><td align="left">“KeyS”</td>
 <td align="left">
-<code>⇧S</code> - toggle sagittal plane in main scene</td>
-<td align="left">KEY_OVERLAY_SAGITTAL</td>
-</tr><tr><td align="left">“KeyE”</td>
-<td align="left">
-<code>q/⇧Q</code> - move coronal forward/backward</td>
-<td align="left">KEY_MOVE_CORONAL</td>
-</tr><tr><td align="left">“KeyQ”</td>
-<td align="left">
-<code>w/⇧W</code> - move axial forward/backward</td>
-<td align="left">KEY_MOVE_AXIAL</td>
-</tr><tr><td align="left">“KeyW”</td>
-<td align="left">
-<code>e/⇧E</code> - move sagittal forward/backward</td>
-<td align="left">KEY_MOVE_SAGITTAL</td>
-</tr><tr><td align="left">“KeyC”</td>
-<td align="left">
-<code>c</code> - cycle through animation clips or values</td>
-<td align="left">KEY_CYCLE_ANIMATION</td>
-</tr><tr><td align="left">“KeyS”</td>
-<td align="left">
-<code>s</code> - play/pause timer</td>
+<code>s</code> - play / pause</td>
 <td align="left">KEY_TOGGLE_ANIMATION</td>
-</tr><tr><td align="left">“Digit1”</td>
+</tr><tr><td align="left">“KeyD”</td>
 <td align="left">
-<code>1/⇧1</code> - adjust electrode locations along Right/Left axis</td>
+<code>d/⇧D</code> - next / previous data to display</td>
+<td align="left">KEY_CYCLE_ANIMATION</td>
+</tr></tbody></table></div>
+<div class="section level2">
+<h2 id="electrode-localization">Electrode Localization<a class="anchor" aria-label="anchor" href="#electrode-localization"></a></h2>
+<p>Only in localization mode. There <code>`</code> adds a contact instead of snapping the crosshair, and <code>⇧`</code> does nothing.</p>
+<table class="table"><colgroup><col width="8%"><col width="71%"><col width="19%"></colgroup><thead><tr><th align="left">Name</th>
+<th align="left">Description</th>
+<th align="left">Internal Flag</th>
+</tr></thead><tbody><tr><td align="left">“Digit1”</td>
+<td align="left">
+<code>1/⇧1</code> - move the current contact right / left by 0.1 mm</td>
 <td align="left">KEY_ADJUST_ELECTRODE_LOCATION_R</td>
 </tr><tr><td align="left">“Digit2”</td>
 <td align="left">
-<code>2/⇧2</code> - adjust electrode locations along Anterior/Posterior axis</td>
+<code>2/⇧2</code> - move the current contact anterior / posterior by 0.1 mm</td>
 <td align="left">KEY_ADJUST_ELECTRODE_LOCATION_A</td>
 </tr><tr><td align="left">“Digit3”</td>
 <td align="left">
-<code>3/⇧3</code> - adjust electrode locations along Superior/Inferior axis</td>
+<code>3/⇧3</code> - move the current contact superior / inferior by 0.1 mm</td>
 <td align="left">KEY_ADJUST_ELECTRODE_LOCATION_S</td>
-</tr></tbody></table><ul><li>The shortcut keys are only active when the mouse is on the main canvas (not controling GUI nor the side panel)</li>
-<li>Hold <code>Ctrl</code>, <code>Shift</code>, or <code>Alt</code> and drag the brain if you want to fix the rotation axis</li>
-<li>If you are using <em>MacOSX</em>, <code>Alt</code> key is equivalent to <code>Option [⌥]</code>, and <code>Ctrl</code> is equivalent to <code>Control [^]</code>
+</tr><tr><td align="left">“Digit4”</td>
+<td align="left">
+<code>4/⇧4</code> - rotate the electrode shaft by 1° one way / the other</td>
+<td align="left">KEY_ADJUST_ELECTRODE_QUATERNION</td>
+</tr><tr><td align="left">“Backquote”</td>
+<td align="left">
+<code>`</code> - add a contact at the crosshair, with no adjustment</td>
+<td align="left">KEY_REGISTER_FROM_CROSSHAIR</td>
+</tr></tbody></table><ul><li>The shortcut keys work while the pointer is over the viewer (the 3D view, the slice panels or the control panel), but not while a text field or drop-down in the control panel has keyboard focus</li>
+<li>The <code>keyboard shortcut</code> link under the logo in the control panel lists the keys bound in the current viewer; click a name there to find its control in the panel</li>
+<li>Hold a modifier key while dragging the brain to fix the rotation axis: <code>Shift</code> only tilts (vertical drag), <code>Ctrl</code> or <code>⌘</code> only turns (horizontal drag), and <code>Alt</code> spins the brain in the screen plane</li>
+<li>If you are using <em>macOS</em>, <code>Alt</code> is <code>Option [⌥]</code> and <code>Ctrl</code> is <code>Control [⌃]</code>
 </li>
 </ul></div>
+</div>
 
-  </main></div>
+  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+    </nav></aside></div>
 
 
     <footer><div class="pkgdown-footer-left">
