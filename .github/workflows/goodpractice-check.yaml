@@ -62,9 +62,9 @@ jobs:
         run: |
           outdir <- Sys.getenv("RUNNER_TEMP")
           cat("
-          ╔══════════════════════════════════════════════════════════════╗
-          ║                     📖 SPELL CHECK                           ║
-          ╚══════════════════════════════════════════════════════════════╝
+          +==============================================================+
+          |                         SPELL CHECK                          |
+          +==============================================================+
           \n")
           results <- spelling::spell_check_package()
           print(results)
@@ -87,9 +87,9 @@ jobs:
         run: |
           outdir <- Sys.getenv("RUNNER_TEMP")
           cat("
-          ╔══════════════════════════════════════════════════════════════╗
-          ║                  ✅ GOOD PRACTICE CHECK                       ║
-          ╚══════════════════════════════════════════════════════════════╝
+          +==============================================================+
+          |                     GOOD PRACTICE CHECK                      |
+          +==============================================================+
           \n")
           checks <- goodpractice::all_checks()
           check_list <- stringr::str_match(checks, '^[^_]+')
@@ -131,9 +131,9 @@ jobs:
         run: |
           outdir <- Sys.getenv("RUNNER_TEMP")
           cat("
-          ╔══════════════════════════════════════════════════════════════╗
-          ║              🪟 CRAN WIN-DEVEL SUBMISSION                    ║
-          ╚══════════════════════════════════════════════════════════════╝
+          +==============================================================+
+          |                  CRAN WIN-DEVEL SUBMISSION                   |
+          +==============================================================+
           \n")
           cat("Submitting package to CRAN win-builder (R-devel)...\n")
           cat("Results will be sent to the maintainer email.\n\n")
@@ -160,33 +160,33 @@ jobs:
       - name: Generate Summary
         if: always()
         run: |
-          echo "## 📋 Rigorous Package Check Summary" >> $GITHUB_STEP_SUMMARY
+          echo "## :clipboard: Rigorous Package Check Summary" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
 
           # Spelling details
-          echo "### 📖 Spelling Check" >> $GITHUB_STEP_SUMMARY
+          echo "### :book: Spelling Check" >> $GITHUB_STEP_SUMMARY
           if [ -f "$RUNNER_TEMP/spelling_count.txt" ]; then
             SPELL_COUNT=$(cat "$RUNNER_TEMP/spelling_count.txt")
             if [ "$SPELL_COUNT" -gt 0 ]; then
-              echo "⚠️ Found **$SPELL_COUNT** potential spelling issues:" >> $GITHUB_STEP_SUMMARY
+              echo ":warning: Found **$SPELL_COUNT** potential spelling issues:" >> $GITHUB_STEP_SUMMARY
               echo "" >> $GITHUB_STEP_SUMMARY
               echo "| Word | Found In |" >> $GITHUB_STEP_SUMMARY
               echo "|------|----------|" >> $GITHUB_STEP_SUMMARY
               cat "$RUNNER_TEMP/spelling_issues.txt" >> $GITHUB_STEP_SUMMARY
             else
-              echo "✅ No spelling issues found." >> $GITHUB_STEP_SUMMARY
+              echo ":white_check_mark: No spelling issues found." >> $GITHUB_STEP_SUMMARY
             fi
           else
-            echo "❓ Spelling check did not run." >> $GITHUB_STEP_SUMMARY
+            echo ":question: Spelling check did not run." >> $GITHUB_STEP_SUMMARY
           fi
           echo "" >> $GITHUB_STEP_SUMMARY
 
           # Goodpractice details
-          echo "### ✅ Good Practice Check" >> $GITHUB_STEP_SUMMARY
+          echo "### :white_check_mark: Good Practice Check" >> $GITHUB_STEP_SUMMARY
           if [ -f "$RUNNER_TEMP/gp_count.txt" ]; then
             GP_COUNT=$(cat "$RUNNER_TEMP/gp_count.txt")
             if [ "$GP_COUNT" -gt 0 ]; then
-              echo "⚠️ Found **$GP_COUNT** goodpractice issues:" >> $GITHUB_STEP_SUMMARY
+              echo ":warning: Found **$GP_COUNT** goodpractice issues:" >> $GITHUB_STEP_SUMMARY
               echo "" >> $GITHUB_STEP_SUMMARY
               echo '```' >> $GITHUB_STEP_SUMMARY
               cat "$RUNNER_TEMP/gp_failed_checks.txt" >> $GITHUB_STEP_SUMMARY
@@ -199,29 +199,29 @@ jobs:
               echo '```' >> $GITHUB_STEP_SUMMARY
               echo "</details>" >> $GITHUB_STEP_SUMMARY
             else
-              echo "✅ All goodpractice checks passed." >> $GITHUB_STEP_SUMMARY
+              echo ":white_check_mark: All goodpractice checks passed." >> $GITHUB_STEP_SUMMARY
             fi
           else
-            echo "❓ Goodpractice check did not run." >> $GITHUB_STEP_SUMMARY
+            echo ":question: Goodpractice check did not run." >> $GITHUB_STEP_SUMMARY
           fi
           echo "" >> $GITHUB_STEP_SUMMARY
 
           # Win-devel details
-          echo "### 🪟 CRAN Win-Devel Check" >> $GITHUB_STEP_SUMMARY
+          echo "### :window: CRAN Win-Devel Check" >> $GITHUB_STEP_SUMMARY
           if [ -f "$RUNNER_TEMP/win_devel_status.txt" ]; then
-            echo "📤 Package submitted to CRAN win-builder." >> $GITHUB_STEP_SUMMARY
+            echo ":outbox_tray: Package submitted to CRAN win-builder." >> $GITHUB_STEP_SUMMARY
             echo "" >> $GITHUB_STEP_SUMMARY
             echo "> **Note:** Results will be sent to the package maintainer's email address." >> $GITHUB_STEP_SUMMARY
           elif [ "${{ github.event_name }}" == "workflow_dispatch" ]; then
             if [ "${{ github.event.inputs.run_win_devel }}" == "true" ]; then
-              echo "❓ Win-devel submission did not complete." >> $GITHUB_STEP_SUMMARY
+              echo ":question: Win-devel submission did not complete." >> $GITHUB_STEP_SUMMARY
             else
-              echo "⏭️ Skipped (disabled in workflow inputs)." >> $GITHUB_STEP_SUMMARY
+              echo ":next_track_button: Skipped (disabled in workflow inputs)." >> $GITHUB_STEP_SUMMARY
             fi
           elif [ "${{ steps.cran-trigger.outputs.run_win_devel }}" == "true" ]; then
-            echo "❓ Win-devel submission did not complete." >> $GITHUB_STEP_SUMMARY
+            echo ":question: Win-devel submission did not complete." >> $GITHUB_STEP_SUMMARY
           else
-            echo "⏭️ Skipped (commit message doesn't contain 'ready for CRAN')." >> $GITHUB_STEP_SUMMARY
+            echo ":next_track_button: Skipped (commit message doesn't contain 'ready for CRAN')." >> $GITHUB_STEP_SUMMARY
           fi
           echo "" >> $GITHUB_STEP_SUMMARY
 

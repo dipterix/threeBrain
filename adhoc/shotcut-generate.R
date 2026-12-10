@@ -25,7 +25,7 @@ s <- sprintf(r"(# 3D Brain Viewer Shortcuts
 
 * The shortcut keys are only active when the mouse is on the main canvas (not controling GUI nor the side panel)
 * Hold `Ctrl`, `Shift`, or `Alt` and drag the brain if you want to fix the rotation axis
-* If you are using *MacOSX*, `Alt` key is equivalent to `Option [⌥]`, and `Ctrl` is equivalent to `Control [^]`
-)", paste(as.character(tbl), collapse = '\n'))
+* If you are using *MacOSX*, `Alt` key is equivalent to `Option [%s]`, and `Ctrl` is equivalent to `Control [^]`
+)", paste(as.character(tbl), collapse = '\n'), "\u2325")
 
 writeLines(s, 'shortcuts.md')
