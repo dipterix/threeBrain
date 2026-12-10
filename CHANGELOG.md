@@ -2,15 +2,22 @@
 
 ## Changes since last CRAN release
 
-- `f3c6186a (HEAD -> master, origin/master, origin/HEAD)`
-  \[*`dipterix`*\]: `Bookmark Settings` (in the `Export Settings`
-  folder) saves control panel settings as a browser bookmark. It lists
-  the settings changed since the viewer loaded: tick the ones to keep (a
-  box on each folder ticks all of its settings), and the camera view if
-  wanted, then drag the link to the bookmarks bar or copy it into a new
-  bookmark. Clicking the bookmark on a `threeBrain` viewer, for any
-  subject, applies them again. Values that viewer does not offer, such
-  as a surface type the subject does not have, are skipped
+- `a4c1c131 (HEAD -> master)` \[*`dipterix`*\]: Enhance output
+  formatting in goodpractice-check workflow with improved visual
+  elements and emoji usage for better readability
+- `07413d3a (origin/master, origin/HEAD)` \[*`dipterix`*\]: A slice
+  panel that is not square, such as a quarter of the 2x2 grid, shows the
+  whole 256 mm field across its shorter side in true proportions;
+  zooming in fills the rest of the panel
+- `f3c6186a` \[*`dipterix`*\]: `Bookmark Settings` (in the
+  `Export Settings` folder) saves control panel settings as a browser
+  bookmark. It lists the settings changed since the viewer loaded: tick
+  the ones to keep (a box on each folder ticks all of its settings), and
+  the camera view if wanted, then drag the link to the bookmarks bar or
+  copy it into a new bookmark. Clicking the bookmark on a `threeBrain`
+  viewer, for any subject, applies them again. Values that viewer does
+  not offer, such as a surface type the subject does not have, are
+  skipped
 - `42066425` \[*`dipterix`*\]: Update shortcuts documentation to include
   new key bindings and improve organization
 - `de3220f0` \[*`dipterix`*\]: Bump version to 1.3.0.80 in DESCRIPTION
