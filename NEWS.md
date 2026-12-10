@@ -19,7 +19,7 @@ Control Panel:
   control panel folder. The list follows the shortcuts that are bound, so the
   localization keys show only in localization mode. Clicking a name opens its
   folder in the control panel and highlights the control
-* `⇧>` and `⇧<` step to the next and previous electrode contact, as `.` and
+* `shift+>` and `shift+<` step to the next and previous electrode contact, as `.` and
   `,` do, and also move the crosshair onto that contact and center the side
   slices on it, as a right-click does. They used to cycle `Left Mesh Clipping`
   and `Right Mesh Clipping`, which remain in the control panel
@@ -31,6 +31,13 @@ Control Panel:
   bookmark on a `threeBrain` viewer, for any subject, applies them again.
   Values that viewer does not offer, such as a surface type the subject does
   not have, are skipped
+* `Insulation Opacity` (in the `Electrode Settings` folder) sets the opacity
+  of a prototype electrode's insulation, the shaft between its contacts. The
+  default, 0.78, is the opacity it had before. The lead past the last contact
+  stays at most 0.4, as before, and is never more opaque than the insulation.
+  Below 0.3 the main view also shows the shaft's far side through the near
+  one, mixed halfway to gray to tell the two apart; the side panels, which
+  always show both sides, gray the far side as well
 
 Rendering Engine:
 
@@ -323,7 +330,7 @@ Surface Colors:
   only drag-and-dropped measurements. They show when `Surface Color` is
   `vertices` and the `Surface Color Data` is continuous, and can be set from R,
   e.g. `controllers = list("Surface Color Map" = "viridis")`
-* The color range defaults to `±max|v|` of the selected data and resets
+* The color range defaults to `+-max|v|` of the selected data and resets
   whenever `Surface Color Data` changes. Both hemispheres now share this range
   (they used to be scaled separately), and values outside it are clamped to the
   end colors; use the `Surface Threshold` controllers to hide values instead
@@ -486,6 +493,10 @@ Bug Fixes:
   nearest instead of a neighboring one
 * The side panels no longer show a strip of the viewer's background color past
   the edge of the volume
+* Side panels show an electrode contact wherever the `Frustum` around the slice
+  cuts it, on either side of the slice. They used to cut contacts off unevenly:
+  with the default `Frustum`, a contact of 2 mm radius centered 1 mm above the
+  axial slice was hidden, while one centered 1.5 mm below it still showed
 * Electrode colors update as soon as a controller changes them; since the
   `three.js` `r185` upgrade they showed one frame late, so a change could appear
   not to take effect until the next interaction
@@ -509,6 +520,11 @@ Bug Fixes:
 * `volume_to_surf` treats `NA`, `NaN`, and infinite voxels as invalid and
   leaves them out of the surface; infinite voxels above `threshold_lb` used
   to be part of the surface when `threshold_ub` was `NA`
+* Sphere electrodes (electrodes without a prototype, or with
+  `priority = "sphere"`) have a round outline. It used to be a polygon with a
+  notch on one side: the sphere had few faces, and its normals were recomputed
+  with a split along a seam of the mesh. The inner edge of every electrode
+  outline is now computed per pixel, so it stays smooth when zoomed in
 
 threeBrain 1.3.0
 =======
