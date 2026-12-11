@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">threeBrain</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.0.88</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.0.91</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -207,6 +207,7 @@
 <li>Preserved canvas context to allow obtaining <code>dataURL</code>
 </li>
 <li>The on-canvas readout for surfaces and volumes shows the value before the data name (<code>0.52 (sulc)</code> rather than <code>sulc = 0.52</code>), so a long data name, such as a dropped file’s, can run off the panel without hiding the value</li>
+<li>With no volume selected in <code>Voxel Type</code>, the footer of the slice panels shows the MRI intensity at the crosshair instead of nothing: the value stored in the image file, then the 0-1 value the slice is drawn from, such as <code>110 (0.4314)</code>. The footer also follows <code>Voxel Type</code> changes right away rather than at the next crosshair move</li>
 </ul><p>Electrode Localization:</p>
 <ul><li>Added “interpolate without refine” option for electrode localization, if the users prefer</li>
 <li>Added support for multiple electrodes</li>
@@ -265,6 +266,8 @@
 <code>volume_to_surf</code> treats <code>NA</code>, <code>NaN</code>, and infinite voxels as invalid and leaves them out of the surface; infinite voxels above <code>threshold_lb</code> used to be part of the surface when <code>threshold_ub</code> was <code>NA</code>
 </li>
 <li>Sphere electrodes (electrodes without a prototype, or with <code>priority = "sphere"</code>) have a round outline. It used to be a polygon with a notch on one side: the sphere had few faces, and its normals were recomputed with a split along a seam of the mesh. The inner edge of every electrode outline is now computed per pixel, so it stays smooth when zoomed in</li>
+<li>At zoom 1 the slice panels keep the anatomy still and only the crosshair moves. Dragging the crosshair past the edge of the 256 mm field, which a panel that is not square shows along its longer side, used to slide the image with the pointer. Turning <code>Radiographic View</code> on or off, or moving the crosshair without re-centering the panels (a right-click in focus mode, or typed <code>Crosshair ScanRAS</code>, <code>Crosshair tkrRAS</code> or <code>Affine MNI152</code> coordinates), left the images off-center, and the next drag in one panel made the other two jump back</li>
+<li>Moving the crosshair no longer makes the slice panels flicker. A panel that draws one pixel per millimeter (zoom 1 in a panel of 256 px or less, on a screen with a pixel ratio of 1) puts every pixel center on a boundary between two voxels, and the whole slice used to jump by one voxel on most moves; with software rendering, larger panels also flickered along voxel edges</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.3.0" id="threebrain-130">threeBrain 1.3.0<a class="anchor" aria-label="anchor" href="#threebrain-130"></a></h2>

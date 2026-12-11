@@ -2,9 +2,11 @@
 
 ## Changes since last CRAN release
 
-- `ba82b5fb (HEAD -> master, origin/master, origin/HEAD)`
-  \[*`dipterix`*\]: Keyboard shortcut cheatsheet is now controller
-  details; added search function; re-cimpiled hub
+- `300acd2c (HEAD -> master, origin/master, origin/HEAD)`
+  \[*`dipterix`*\]: Updated how text controllers handle blurs; shortcuts
+  don’t apply when text controllers are active
+- `ba82b5fb` \[*`dipterix`*\]: Keyboard shortcut cheatsheet is now
+  controller details; added search function; re-cimpiled hub
 - `acb1bbbf` \[*`dipterix`*\]: `Insulation Opacity` (in the
   `Electrode Settings` folder) sets the opacity of a prototype
   electrode’s insulation, the shaft between its contacts.

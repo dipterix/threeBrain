@@ -495,6 +495,11 @@ Minor Changes:
   the data name (`0.52 (sulc)` rather than `sulc = 0.52`), so a long
   data name, such as a dropped file’s, can run off the panel without
   hiding the value
+- With no volume selected in `Voxel Type`, the footer of the slice
+  panels shows the MRI intensity at the crosshair instead of nothing:
+  the value stored in the image file, then the 0-1 value the slice is
+  drawn from, such as `110 (0.4314)`. The footer also follows
+  `Voxel Type` changes right away rather than at the next crosshair move
 
 Electrode Localization:
 
@@ -630,6 +635,21 @@ Bug Fixes:
   were recomputed with a split along a seam of the mesh. The inner edge
   of every electrode outline is now computed per pixel, so it stays
   smooth when zoomed in
+- At zoom 1 the slice panels keep the anatomy still and only the
+  crosshair moves. Dragging the crosshair past the edge of the 256 mm
+  field, which a panel that is not square shows along its longer side,
+  used to slide the image with the pointer. Turning `Radiographic View`
+  on or off, or moving the crosshair without re-centering the panels (a
+  right-click in focus mode, or typed `Crosshair ScanRAS`,
+  `Crosshair tkrRAS` or `Affine MNI152` coordinates), left the images
+  off-center, and the next drag in one panel made the other two jump
+  back
+- Moving the crosshair no longer makes the slice panels flicker. A panel
+  that draws one pixel per millimeter (zoom 1 in a panel of 256 px or
+  less, on a screen with a pixel ratio of 1) puts every pixel center on
+  a boundary between two voxels, and the whole slice used to jump by one
+  voxel on most moves; with software rendering, larger panels also
+  flickered along voxel edges
 
 ## threeBrain 1.3.0
 
