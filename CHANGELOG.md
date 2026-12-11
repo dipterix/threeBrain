@@ -1,6 +1,7 @@
 ## Changes since last CRAN release
-* `a4c1c131 (HEAD -> master)` [_`dipterix`_]: Enhance output formatting in goodpractice-check workflow with improved visual elements and emoji usage for better readability
-* `07413d3a (origin/master, origin/HEAD)` [_`dipterix`_]: A slice panel that is not square, such as a quarter of the 2x2 grid, shows the whole 256 mm field across its shorter side in true proportions; zooming in fills the rest of the panel
+* `acb1bbbf (HEAD -> master, origin/master, origin/HEAD)` [_`dipterix`_]: `Insulation Opacity` (in the `Electrode Settings` folder) sets the opacity of a prototype electrode's insulation, the shaft between its contacts.
+* `a4c1c131` [_`dipterix`_]: Enhance output formatting in goodpractice-check workflow with improved visual elements and emoji usage for better readability
+* `07413d3a` [_`dipterix`_]: A slice panel that is not square, such as a quarter of the 2x2 grid, shows the whole 256 mm field across its shorter side in true proportions; zooming in fills the rest of the panel
 * `f3c6186a` [_`dipterix`_]: `Bookmark Settings` (in the `Export Settings` folder) saves control panel settings   as a browser bookmark. It lists the settings changed since the viewer   loaded: tick the ones to keep (a box on each folder ticks all of its   settings), and the camera view if wanted, then drag the link to the   bookmarks bar or copy it into a new bookmark. Clicking the   bookmark on a `threeBrain` viewer, for any subject, applies them again.   Values that viewer does not offer, such as a surface type the subject does   not have, are skipped
 * `42066425` [_`dipterix`_]: Update shortcuts documentation to include new key bindings and improve organization
 * `de3220f0` [_`dipterix`_]: Bump version to 1.3.0.80 in DESCRIPTION file

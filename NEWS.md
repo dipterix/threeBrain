@@ -15,10 +15,19 @@ Control Panel:
   and `Frustum Near`/`Frustum Far` set the `Frustum` range
 * The last dropped streamline file is no longer kept in memory after its
   streamlines are cleared (a debugging leftover held on to it)
-* A `cheatsheet` link under the logo lists the keyboard shortcuts, grouped by
-  control panel folder. The list follows the shortcuts that are bound, so the
-  localization keys show only in localization mode. Clicking a name opens its
-  folder in the control panel and highlights the control
+* A `controller details` link under the logo lists the controls of the control
+  panel, grouped by folder. Under each name, a description says what the
+  control does and, for a list of choices, what each choice means; hovering
+  over the control in the control panel shows the same text. Controls with a
+  keyboard shortcut show their keys as the characters typed, such as `O` or
+  `~`, and ticking `Only controllers with keyboard shortcuts` lists only those.
+  The list follows what the control panel shows, so the localization controls
+  and keys appear only in localization mode. Clicking a name opens its folder
+  in the control panel and highlights the control
+* A search box under the logo finds the controls of the control panel by name
+  or description: type the starts of the words, such as `sm` or `surmat` for
+  `Surface Material`, then click a match, or press `Enter` for the shaded one,
+  to open its folder and highlight the control
 * `shift+>` and `shift+<` step to the next and previous electrode contact, as `.` and
   `,` do, and also move the crosshair onto that contact and center the side
   slices on it, as a right-click does. They used to cycle `Left Mesh Clipping`
