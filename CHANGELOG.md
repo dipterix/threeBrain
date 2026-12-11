@@ -2,13 +2,17 @@
 
 ## Changes since last CRAN release
 
-- `a4c1c131 (HEAD -> master)` \[*`dipterix`*\]: Enhance output
-  formatting in goodpractice-check workflow with improved visual
-  elements and emoji usage for better readability
-- `07413d3a (origin/master, origin/HEAD)` \[*`dipterix`*\]: A slice
-  panel that is not square, such as a quarter of the 2x2 grid, shows the
-  whole 256 mm field across its shorter side in true proportions;
-  zooming in fills the rest of the panel
+- `acb1bbbf (HEAD -> master, origin/master, origin/HEAD)`
+  \[*`dipterix`*\]: `Insulation Opacity` (in the `Electrode Settings`
+  folder) sets the opacity of a prototype electrode’s insulation, the
+  shaft between its contacts.
+- `a4c1c131` \[*`dipterix`*\]: Enhance output formatting in
+  goodpractice-check workflow with improved visual elements and emoji
+  usage for better readability
+- `07413d3a` \[*`dipterix`*\]: A slice panel that is not square, such as
+  a quarter of the 2x2 grid, shows the whole 256 mm field across its
+  shorter side in true proportions; zooming in fills the rest of the
+  panel
 - `f3c6186a` \[*`dipterix`*\]: `Bookmark Settings` (in the
   `Export Settings` folder) saves control panel settings as a browser
   bookmark. It lists the settings changed since the viewer loaded: tick
