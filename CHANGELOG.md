@@ -2,10 +2,12 @@
 
 ## Changes since last CRAN release
 
-- `acb1bbbf (HEAD -> master, origin/master, origin/HEAD)`
-  \[*`dipterix`*\]: `Insulation Opacity` (in the `Electrode Settings`
-  folder) sets the opacity of a prototype electrode’s insulation, the
-  shaft between its contacts.
+- `ba82b5fb (HEAD -> master, origin/master, origin/HEAD)`
+  \[*`dipterix`*\]: Keyboard shortcut cheatsheet is now controller
+  details; added search function; re-cimpiled hub
+- `acb1bbbf` \[*`dipterix`*\]: `Insulation Opacity` (in the
+  `Electrode Settings` folder) sets the opacity of a prototype
+  electrode’s insulation, the shaft between its contacts.
 - `a4c1c131` \[*`dipterix`*\]: Enhance output formatting in
   goodpractice-check workflow with improved visual elements and emoji
   usage for better readability

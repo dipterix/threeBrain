@@ -51,6 +51,12 @@ Control Panel:
   shaft’s far side through the near one, mixed halfway to gray to tell
   the two apart; the side panels, which always show both sides, gray the
   far side as well
+- Text boxes in the control panel (text, number, color and range values,
+  and the search box) keep the keyboard focus when the mouse leaves the
+  panel, so typing is no longer cut off. Keyboard shortcuts stay off
+  while a box has the focus; a click anywhere else, a slice panel
+  included, ends the typing. A typed value is applied on `Enter` or when
+  the box loses the focus, no longer when the mouse leaves
 
 Rendering Engine:
 

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">threeBrain</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.0.87</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.0.88</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -51,6 +51,7 @@
 <code>Bookmark Settings</code> (in the <code>Export Settings</code> folder) saves control panel settings as a browser bookmark. It lists the settings changed since the viewer loaded: tick the ones to keep (a box on each folder ticks all of its settings), and the camera view if wanted, then drag the link to the bookmarks bar or copy it into a new bookmark. Clicking the bookmark on a <code>threeBrain</code> viewer, for any subject, applies them again. Values that viewer does not offer, such as a surface type the subject does not have, are skipped</li>
 <li>
 <code>Insulation Opacity</code> (in the <code>Electrode Settings</code> folder) sets the opacity of a prototype electrode’s insulation, the shaft between its contacts. The default, 0.78, is the opacity it had before. The lead past the last contact stays at most 0.4, as before, and is never more opaque than the insulation. Below 0.3 the main view also shows the shaft’s far side through the near one, mixed halfway to gray to tell the two apart; the side panels, which always show both sides, gray the far side as well</li>
+<li>Text boxes in the control panel (text, number, color and range values, and the search box) keep the keyboard focus when the mouse leaves the panel, so typing is no longer cut off. Keyboard shortcuts stay off while a box has the focus; a click anywhere else, a slice panel included, ends the typing. A typed value is applied on <code>Enter</code> or when the box loses the focus, no longer when the mouse leaves</li>
 </ul><p>Rendering Engine:</p>
 <ul><li>The viewer now renders with <code>WebGPU</code>, the successor to <code>WebGL</code>. Browsers or pages without <code>WebGPU</code> keep working: the viewer falls back to <code>WebGL2</code> by itself, and both draw the same picture. A <code>shiny</code> app served over plain <code>http</code> from anything but the local machine is such a page, since browsers only expose <code>WebGPU</code> in secure contexts</li>
 <li>All custom shaders (surfaces, <code>MRI</code> slices, volumes, electrodes, streamlines and fat lines) were rewritten as <code>three.js</code> node materials, because <code>WebGPU</code> cannot compile the previous <code>GLSL</code> code</li>
