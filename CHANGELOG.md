@@ -1,5 +1,6 @@
 ## Changes since last CRAN release
-* `ba82b5fb (HEAD -> master, origin/master, origin/HEAD)` [_`dipterix`_]: Keyboard shortcut  cheatsheet is now controller details; added search function; re-cimpiled hub
+* `300acd2c (HEAD -> master, origin/master, origin/HEAD)` [_`dipterix`_]: Updated how text controllers handle blurs; shortcuts don't apply when text controllers are active
+* `ba82b5fb` [_`dipterix`_]: Keyboard shortcut  cheatsheet is now controller details; added search function; re-cimpiled hub
 * `acb1bbbf` [_`dipterix`_]: `Insulation Opacity` (in the `Electrode Settings` folder) sets the opacity of a prototype electrode's insulation, the shaft between its contacts.
 * `a4c1c131` [_`dipterix`_]: Enhance output formatting in goodpractice-check workflow with improved visual elements and emoji usage for better readability
 * `07413d3a` [_`dipterix`_]: A slice panel that is not square, such as a quarter of the 2x2 grid, shows the whole 256 mm field across its shorter side in true proportions; zooming in fills the rest of the panel
