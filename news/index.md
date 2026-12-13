@@ -57,6 +57,30 @@ Control Panel:
   while a box has the focus; a click anywhere else, a slice panel
   included, ends the typing. A typed value is applied on `Enter` or when
   the box loses the focus, no longer when the mouse leaves
+- `Download Viewer` (in the `Export Settings` folder) saves the viewer
+  from the browser, without `R`. `HTML` writes one page holding
+  everything the viewer shows, the files dropped on it included, with
+  its current control panel values and camera view; the page opens in a
+  browser, or in a viewer it is dropped on. `NVD` writes what the viewer
+  shows (volumes, surfaces, electrodes and streamlines) as a `NiiVue`
+  document. `GLTF` (the `Download GLTF` button) writes the 3D scene as a
+  `GLB` file, as before
+- `Download`, next to `Copy` in the `Controller State` row (the
+  `Copy Controller State` button), saves the control panel values and
+  the camera view as a `JSON` file. Dropping the file on a viewer, or
+  pasting its text in `Paste to Set State`, applies them. The
+  `Download Viewer` row, this row and `Paste to Set State` are now the
+  last rows of `Export Settings`
+- The files these buttons download are named the `BIDS` way,
+  `sub-<subject>_datetime-<YYYYMMDDTHHmmss>_<suffix>.<extension>`, for
+  example `sub-yael_demo_001_datetime-20261213T101500_viewer.html`. The
+  suffix is `viewer` for `HTML` and `NVD`, `scene` for `GLB` (the file
+  used to be `rave-model3D.glb`) and `controllerstate` for the
+  controller state. `BIDS` uses `-` to join a key to its value, so the
+  subject code keeps only its letters, digits and underscores
+- A camera view saved with the `Controller State` buttons or in a
+  bookmark now keeps the main view’s pan: a panned view used to come
+  back centered
 
 Rendering Engine:
 
@@ -572,6 +596,10 @@ Drag and Drop Improvements:
   the coordinates, or edited values after a `_colormap.csv` file) now
   updates the electrodes. It used to fail silently and keep the previous
   values
+- Dropping a saved viewer (a page from `Download Viewer`) opens it in
+  place of what the viewer shows: the viewer clears its data and starts
+  again from the page. Files dropped with it are not added, and a page
+  that cannot be opened leaves the viewer as it is
 
 Bug Fixes:
 
@@ -650,6 +678,11 @@ Bug Fixes:
   a boundary between two voxels, and the whole slice used to jump by one
   voxel on most moves; with software rendering, larger panels also
   flickered along voxel edges
+- A volume frees its gradient texture (4 bytes per voxel, 64 MB for a
+  `256^3` volume) and its volume-rendering color palette when it is
+  removed, for example when the viewer reloads its data or
+  `Clear Uploaded Volumes` is clicked. They used to stay in memory, so
+  the memory use of a viewer that shows volumes grew with every reload
 
 ## threeBrain 1.3.0
 
