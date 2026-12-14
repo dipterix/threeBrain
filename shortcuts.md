@@ -7,7 +7,7 @@ follow the control panel folders.
 
 | Name | Description | Internal Flag |
 |:---|:---|:---|
-| “KeyZ” | `z/⇧Z` - zoom out / in | KEY_ZOOM |
+| “KeyZ” | `z/⇧Z` - zoom out / in the slice panel under the pointer, or else the 3D view | KEY_ZOOM |
 | “KeyR” | `r/⇧R` - hold `r` and click to place ruler points; press `r` twice quickly to undo the last point; `⇧R` resets the ruler | KEY_USE_RULER |
 | “KeyF” | `f` - hold and click to focus an object of the type chosen in “Focus Object Type” | KEY_RAYCASTER_ALL |
 | “KeyF” | `⇧F` - cycle the focus object type | KEY_CYCLE_FOCUS_TYPE |
@@ -19,6 +19,7 @@ follow the control panel folders.
 | “KeyL” | `l` - switch between the 3D view and the 2x2 slice layout | KEY_CYCLE_VIEW_LAYOUT |
 | “KeyP” | `p` - show / hide the slice panels | KEY_SIDE_PANEL |
 | “KeyM” | `m` - cycle the slice mode | KEY_CYCLE_SLICE_MODE |
+| “KeyG” | `g/G` - next / previous crosshair gap: 0, 1, 2, 4, 8 mm, then hidden | KEY_CYCLE_CROSSHAIR_GAP |
 | “KeyC” | `⇧C` - show / hide the coronal slice in the 3D view | KEY_OVERLAY_CORONAL |
 | “KeyA” | `⇧A` - show / hide the axial slice in the 3D view | KEY_OVERLAY_AXIAL |
 | “KeyS” | `⇧S` - show / hide the sagittal slice in the 3D view | KEY_OVERLAY_SAGITTAL |

@@ -81,6 +81,11 @@ Control Panel:
 - A camera view saved with the `Controller State` buttons or in a
   bookmark now keeps the main view’s pan: a panned view used to come
   back centered
+- `z`/`Z` zoom out/in the slice panel under the pointer, and the 3D view
+  anywhere else; they used to zoom the 3D view only
+- `g` widens the crosshair gap (`Crosshair Gap`, in the
+  `Volume Settings` folder) through 0, 1, 2, 4 and 8 mm, then hides the
+  crosshair; `G` steps back. Past either end they start over
 
 Rendering Engine:
 

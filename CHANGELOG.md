@@ -2,11 +2,12 @@
 
 ## Changes since last CRAN release
 
-- `0f2295ad (HEAD -> master, origin/master, origin/HEAD)`
-  \[*`dipterix`*\]: With no volume selected in `Voxel Type`, the footer
-  of the slice panels shows the MRI intensity at the crosshair instead
-  of nothing; Fixed anatomical slice viewer flickering issue due to
-  numerically instable sampling at 1px resolution
+- `89207252 (HEAD -> master, origin/master, origin/HEAD)`
+  \[*`dipterix`*\]: Updated export settings layout
+- `0f2295ad` \[*`dipterix`*\]: With no volume selected in `Voxel Type`,
+  the footer of the slice panels shows the MRI intensity at the
+  crosshair instead of nothing; Fixed anatomical slice viewer flickering
+  issue due to numerically instable sampling at 1px resolution
 - `300acd2c` \[*`dipterix`*\]: Updated how text controllers handle
   blurs; shortcuts don’t apply when text controllers are active
 - `ba82b5fb` \[*`dipterix`*\]: Keyboard shortcut cheatsheet is now
