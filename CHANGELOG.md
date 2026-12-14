@@ -1,5 +1,6 @@
 ## Changes since last CRAN release
-* `0f2295ad (HEAD -> master, origin/master, origin/HEAD)` [_`dipterix`_]: With no volume selected in `Voxel Type`, the footer of the slice panels shows the MRI intensity at the crosshair instead of nothing; Fixed anatomical slice viewer flickering issue due to numerically instable sampling at 1px resolution
+* `89207252 (HEAD -> master, origin/master, origin/HEAD)` [_`dipterix`_]: Updated export settings layout
+* `0f2295ad` [_`dipterix`_]: With no volume selected in `Voxel Type`, the footer of the slice panels shows the MRI intensity at the crosshair instead of nothing; Fixed anatomical slice viewer flickering issue due to numerically instable sampling at 1px resolution
 * `300acd2c` [_`dipterix`_]: Updated how text controllers handle blurs; shortcuts don't apply when text controllers are active
 * `ba82b5fb` [_`dipterix`_]: Keyboard shortcut  cheatsheet is now controller details; added search function; re-cimpiled hub
 * `acb1bbbf` [_`dipterix`_]: `Insulation Opacity` (in the `Electrode Settings` folder) sets the opacity of a prototype electrode's insulation, the shaft between its contacts.
