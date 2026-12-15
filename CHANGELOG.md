@@ -2,9 +2,11 @@
 
 ## Changes since last CRAN release
 
-- `08999329 (HEAD -> master, origin/master, origin/HEAD)`
-  \[*`dipterix`*\]: Added shortcuts: \* `z`/`Z` zoom out/in the slice
-  panel under the pointer too \* `g`/`G` changes the crosshair gap
+- `9dd6d478 (HEAD -> master, origin/master, origin/HEAD)`
+  \[*`dipterix`*\]: Bumped the engine’s version and compile
+- `08999329` \[*`dipterix`*\]: Added shortcuts: \* `z`/`Z` zoom out/in
+  the slice panel under the pointer too \* `g`/`G` changes the crosshair
+  gap
 - `89207252` \[*`dipterix`*\]: Updated export settings layout
 - `0f2295ad` \[*`dipterix`*\]: With no volume selected in `Voxel Type`,
   the footer of the slice panels shows the MRI intensity at the
