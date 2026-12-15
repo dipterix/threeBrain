@@ -1,5 +1,6 @@
 ## Changes since last CRAN release
-* `08999329 (HEAD -> master, origin/master, origin/HEAD)` [_`dipterix`_]: Added shortcuts: * `z`/`Z` zoom out/in the slice panel under the pointer too * `g`/`G` changes the crosshair gap
+* `9dd6d478 (HEAD -> master, origin/master, origin/HEAD)` [_`dipterix`_]: Bumped the engine's version and compile
+* `08999329` [_`dipterix`_]: Added shortcuts: * `z`/`Z` zoom out/in the slice panel under the pointer too * `g`/`G` changes the crosshair gap
 * `89207252` [_`dipterix`_]: Updated export settings layout
 * `0f2295ad` [_`dipterix`_]: With no volume selected in `Voxel Type`, the footer of the slice panels shows the MRI intensity at the crosshair instead of nothing; Fixed anatomical slice viewer flickering issue due to numerically instable sampling at 1px resolution
 * `300acd2c` [_`dipterix`_]: Updated how text controllers handle blurs; shortcuts don't apply when text controllers are active
